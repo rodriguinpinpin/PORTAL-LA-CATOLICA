@@ -34,7 +34,7 @@ En `https://<proyecto>.vercel.app`:
 - [ ] La portada carga con imágenes y tipografía.
 - [ ] Al escribir el DNI de la madre y el del padre se completan sus nombres (ApisPerú).
 - [ ] Una matrícula de prueba aparece en el Google Sheet y se abre el cuadro **Confirma tu matrícula por WhatsApp**.
-- [ ] **Confirmar por WhatsApp** abre el chat del colegio (+51 944 795 791) con el mensaje ya escrito, tanto en computadora como en celular.
+- [ ] **Confirmar por WhatsApp** abre el chat del colegio (+51 994 384 050) con el mensaje ya escrito, tanto en computadora como en celular.
 - [ ] `https://<proyecto>.vercel.app/backend/server.js` y `/.env` responden **404** (solo se publica `public/`).
 
 Después de la prueba, borrar la fila de prueba del Sheet y su registro en `REGISTROS WEB`.

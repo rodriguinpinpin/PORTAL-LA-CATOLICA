@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 
-const CHAT = /^https:\/\/wa\.me\/51944795791\?text=/;
+const CHAT = /^https:\/\/wa\.me\/51994384050\?text=/;
 const REGISTERED = /Matrícula registrada\. Confirma por WhatsApp para terminar/;
 const html = readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
 
@@ -92,13 +92,13 @@ for (const url of ['http://localhost:3000', 'https://matriculas.example']) {
     assert.match(message, /Madre: CONTACTO CONSULTADO · cel\. 900000000/);
     assert.match(message, /Padre: CONTACTO CONSULTADO · cel\. 911111111/);
     assert.ok(message.includes(`Código de registro: ${submissions[0].headers['Idempotency-Key'].slice(0, 8).toUpperCase()}`));
-    assert.match(doc.querySelector('#whatsapp-help').textContent, /\+51 944 795 791/);
+    assert.match(doc.querySelector('#whatsapp-help').textContent, /\+51 994 384 050/);
     doc.querySelector('#whatsapp-open').click();
     assert.equal(chats.length, 1);
     assert.match(chats[0].href, CHAT);
     assert.equal(chats[0].target, '_blank');
     assert.equal(dialog(doc).open, false);
-    assert.match(doc.querySelector('#status').textContent, /Se abrió WhatsApp con tu mensaje para el colegio \(\+51 944 795 791\)/);
+    assert.match(doc.querySelector('#status').textContent, /Se abrió WhatsApp con tu mensaje para el colegio \(\+51 994 384 050\)/);
     // El botón principal vuelve a mostrar el cuadro sin repetir la matrícula.
     await submit(doc, /Se abrió WhatsApp/);
     assert.equal(dialog(doc).open, true);
@@ -133,7 +133,7 @@ test('con muchos hermanos el mensaje lista cinco y el enlace sigue siendo corto'
   assert.match(seven, /^y 2 alumnos más$/m);
   assert.match(window.whatsappMessage(make(6), id), /^y 1 alumno más$/m);
   assert.doesNotMatch(window.whatsappMessage(make(5), id), /alumnos? más/);
-  const fifty = `https://wa.me/51944795791?text=${encodeURIComponent(window.whatsappMessage(make(50), id))}`;
+  const fifty = `https://wa.me/51994384050?text=${encodeURIComponent(window.whatsappMessage(make(50), id))}`;
   assert.ok(fifty.length < 2000, `el enlace tiene ${fifty.length} caracteres`);
 });
 test('espera la confirmación de Google y bloquea envíos repetidos mientras guarda', async t => {
@@ -247,12 +247,12 @@ test('la madre y el padre no pueden tener el mismo DNI', async t => {
   await submit(doc, /no pueden tener el mismo DNI/);
   assert.equal(submissions.length, 0);
 });
-test('marca nueva: La Católica, WhatsApp 944 795 791 y ningún rastro de PDF ni del colegio anterior', () => {
+test('marca nueva: La Católica, WhatsApp 994 384 050 y ningún rastro de PDF ni del colegio anterior', () => {
   const page = new JSDOM(html).window.document;
   assert.match(html, /<title>Matrículas 2027 · La Católica<\/title>/);
   assert.doesNotMatch(html, /humboldt/i);
   assert.doesNotMatch(html, /901 ?648 ?212/);
-  assert.match(page.body.textContent, /\+51 944 795 791/);
+  assert.match(page.body.textContent, /\+51 994 384 050/);
   assert.doesNotMatch(html, /pdf/i);
   assert.equal(page.querySelector('#pdf-download'), null);
   for (const img of page.querySelectorAll('img')) {

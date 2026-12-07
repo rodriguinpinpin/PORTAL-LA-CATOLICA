@@ -57,7 +57,7 @@ await fetch('/api/matriculas', {
 });
 ```
 
-- Respuesta: `{ok: true, id, alumnos}`. El servidor ya no genera PDF: tras recibir `ok: true`, el frontend actual abre WhatsApp (`https://wa.me/51944795791?text=…`) con el mensaje de confirmación escrito.
+- Respuesta: `{ok: true, id, alumnos}`. El servidor ya no genera PDF: tras recibir `ok: true`, el frontend actual abre WhatsApp (`https://wa.me/51994384050?text=…`) con el mensaje de confirmación escrito.
 - Error: `{error: 'mensaje'}` con estado 400 (datos), 409 (DNI ya registrado), 502 o 503 (Google).
 - DNI: `POST /api/dni` con `{dni}`.
 

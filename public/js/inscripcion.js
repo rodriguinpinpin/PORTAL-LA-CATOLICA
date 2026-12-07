@@ -260,8 +260,8 @@ async function request(path, data, headers = {}) {
 // se abre WhatsApp con un mensaje ya escrito para el chat del colegio. Todo ocurre en el navegador de la
 // familia, así funciona igual en localhost y en Vercel. WhatsApp nunca envía nada solo: la familia
 // confirma pulsando «Enviar» en su aplicación.
-const SCHOOL_PHONE = '51944795791';
-const SCHOOL_PHONE_LABEL = '+51 944 795 791';
+const SCHOOL_PHONE = '51994384050';
+const SCHOOL_PHONE_LABEL = '+51 994 384 050';
 const LABEL_SUBMIT = 'Enviar matrícula';
 const LABEL_CONFIRM = 'Confirmar por WhatsApp';
 const MAX_LISTED_STUDENTS = 5; // mantiene corto el enlace de WhatsApp aunque se inscriba a muchos hermanos

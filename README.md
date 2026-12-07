@@ -70,7 +70,7 @@ La [documentación oficial de DNI](https://dniruc.apisperu.com/doc#tag/dni) incl
 
 ## Confirmación por WhatsApp (sin PDF)
 
-**Enviar matrícula** funciona con un solo clic: guarda los datos en Google Sheets y, en cuanto Google confirma el registro, abre un cuadro con el mensaje de confirmación ya escrito y el botón **Confirmar por WhatsApp**, que abre el chat del colegio **+51 944 795 791** (`https://wa.me/51944795791?text=…`). Si Google no confirma el registro, no se ofrece WhatsApp. No se genera ni se descarga ningún archivo, y todo ocurre en el navegador de la familia: funciona igual en `localhost` y en Vercel, y el servidor no abre sesiones de WhatsApp.
+**Enviar matrícula** funciona con un solo clic: guarda los datos en Google Sheets y, en cuanto Google confirma el registro, abre un cuadro con el mensaje de confirmación ya escrito y el botón **Confirmar por WhatsApp**, que abre el chat del colegio **+51 994 384 050** (`https://wa.me/51994384050?text=…`). Si Google no confirma el registro, no se ofrece WhatsApp. No se genera ni se descarga ningún archivo, y todo ocurre en el navegador de la familia: funciona igual en `localhost` y en Vercel, y el servidor no abre sesiones de WhatsApp.
 
 El mensaje incluye el trámite (inscripción y matrícula, o solo matrícula), hasta cinco estudiantes con grado y DNI (si hay más, «y N alumnos más»), el nombre y el celular de la madre y del padre, y un **código de registro**: los primeros 8 caracteres del identificador guardado en la columna ID de la pestaña `REGISTROS WEB`, para que el colegio lo ubique rápido en Sheets. Ejemplo:
 

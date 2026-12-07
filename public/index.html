@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07386d">
+  <meta name="theme-color" content="#1d2e57">
   <title>Matrículas 2027 · La Católica</title>
-  <link rel="icon" href="assets/img/escudo.png">
+  <link rel="icon" href="assets/img/icono.png">
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="css/integraciones.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/inicio.css">
-  <link rel="preload" as="image" href="assets/img/inicio/alumnos-frente.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/alumnos-lectura.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/matriculas-2027.webp">
   <script src="js/inicio.js" defer></script>
   <script src="js/inscripcion.js" defer></script>
 </head>
 <body>
 <div class="loader" id="loader" role="status" aria-live="polite">
   <div class="loader-inner">
-    <img class="loader-crest" src="assets/img/inicio/escudo-blanco.webp" alt="" width="256" height="256">
+    <img class="loader-crest" src="assets/img/logo.webp" alt="" width="520" height="520">
     <p class="loader-name">Colegio <b>La Católica</b></p>
     <div class="loader-bar" aria-hidden="true"><span id="loader-fill"></span></div>
     <span class="sr-only">Cargando el portal de matrículas</span>
@@ -32,23 +33,22 @@
   <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
   <symbol id="sheet" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 11h8v7H8zm0 3.5h8M12 11v7"/></symbol>
   <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h7M8.5 8.5h4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </defs></svg>
-<header><div class="school"><img src="assets/img/escudo.png" alt=""><span>La Católica</span></div><span class="portal">Portal de inscripciones</span></header>
+<header><div class="school"><img src="assets/img/logo.webp" alt="" width="520" height="520"><span>La Católica</span></div><span class="portal">Portal de inscripciones</span></header>
 <main>
   <section id="home" class="home" aria-labelledby="title">
     <div class="home-bg" aria-hidden="true"></div>
     <div class="home-stage">
       <div class="home-scene" data-tilt="scene">
-        <div class="kid kid-front" data-layer="front"><img src="assets/img/inicio/alumnos-frente.webp" alt="Estudiantes del colegio La Católica con su uniforme" width="920" height="775" fetchpriority="high"></div>
+        <div class="home-aura" data-layer="aura" aria-hidden="true"></div>
+        <div class="kid kid-back" data-layer="back"><img src="assets/img/alumno-frente.webp" alt="" width="484" height="1300"></div>
+        <div class="kid kid-front" data-layer="front"><img src="assets/img/alumnos-lectura.webp" alt="Estudiantes del colegio La Católica leyendo juntos con su uniforme" width="762" height="1300" fetchpriority="high"></div>
       </div>
       <div class="home-headline" data-tilt="title">
-        <h1 id="title">
-          <span class="line line-portal"><span class="line-text" data-layer="text"><span>Portal de</span></span></span>
-          <span class="line line-matri"><span class="line-text" data-layer="text"><span>Matrículas</span></span></span>
-          <span class="line-year" data-layer="year"><span>2027</span></span>
-        </h1>
+        <h1 id="title"><img data-layer="text" src="assets/img/matriculas-2027.webp" alt="Portal de Matrículas 2027" width="1500" height="530"></h1>
       </div>
-      <div class="home-brand"><img src="assets/img/inicio/escudo-blanco.webp" alt="" width="256" height="256"><p>Colegio <b>La Católica</b></p></div>
+      <div class="home-brand"><img src="assets/img/logo.webp" alt="Colegio La Católica" width="520" height="520"></div>
       <div class="home-actions">
         <h2>¿A quién vas a inscribir?</h2>
         <div class="choices">
@@ -59,7 +59,7 @@
     </div>
   </section>
   <section id="registration" hidden aria-labelledby="form-title">
-    <div class="form-top"><button type="button" id="back">← Volver al inicio</button><img src="assets/img/matriculas.png" alt="Matrículas 2027"></div>
+    <div class="form-top"><button type="button" id="back">← Volver al inicio</button><img src="assets/img/matriculas-2027.webp" alt="Matrículas 2027" width="1500" height="530"></div>
     <form id="enrollment" novalidate>
       <div class="intro"><p id="payment"></p><h1 id="form-title" tabindex="-1"></h1><p>Completa los datos del estudiante, de la madre y del padre.</p></div>
       <div id="students"></div>
@@ -69,10 +69,10 @@
         <div class="grid"><label>Correo electrónico<input name="correo" type="email" required autocomplete="email"></label><label>Ocupación (opcional)<input name="ocupacion"></label><label id="address-field" class="wide" hidden>Dirección actual<input name="direccion" autocomplete="street-address" disabled maxlength="200"><small>Ingresa la dirección actual del domicilio para completar la ficha.</small></label></div>
       </section>
       <div class="consent"><label class="check"><input type="checkbox" name="consentimiento" required><span>He leído y autorizo el tratamiento de mis datos personales y los de los estudiantes, conforme a la <button type="button" class="link" data-open="privacy">Ley N.° 29733, Ley de Protección de Datos Personales</button>.</span></label></div>
-      <div class="action-area"><p>Envía la matrícula para registrarla en el colegio y compartir la ficha PDF por WhatsApp.</p><div class="actions">
-        <button class="sheets raised" type="submit"><svg><use href="#sheet"/></svg><span id="submit-label">Enviar matrícula</span></button>
+      <div class="action-area"><p>Envía la matrícula para registrarla en el colegio. Después confirmarás tu matrícula por WhatsApp.</p><div class="actions">
+        <button class="submit raised" type="submit"><svg><use href="#sheet"/></svg><span id="submit-label">Enviar matrícula</span></button>
       </div><p id="status" role="status"></p></div>
-      <div id="delivery" hidden><a id="pdf-download" download="matricula-2027.pdf">Descargar ficha PDF</a> · <a id="whatsapp-chat" target="_blank" rel="noopener">Abrir chat del colegio</a></div>
+      <div id="delivery" hidden>Matrícula registrada. <a id="whatsapp-chat" target="_blank" rel="noopener">Confirmar por WhatsApp</a></div>
     </form>
   </section>
 </main>
@@ -91,8 +91,8 @@
     <ol>
       <li><b>Veracidad.</b> Declaras ser madre, padre o apoderado/a del estudiante, o contar con su autorización, y que los datos ingresados son verdaderos y completos.</li>
       <li><b>El registro no garantiza la vacante.</b> El envío registra tu solicitud. La vacante y la matrícula se confirman por los canales oficiales del colegio.</li>
-      <li><b>Montos referenciales.</b> Los importes de la ficha PDF son referenciales y no son un comprobante de pago. Confírmalos con el colegio antes de pagar.</li>
-      <li><b>Envío por WhatsApp.</b> El portal te entrega la ficha PDF para que la envíes al chat del colegio: en el celular se abre el menú «Compartir» y en la computadora se descarga la ficha y se abre el chat. El mensaje solo se envía cuando tú pulsas «Enviar» en WhatsApp.</li>
+      <li><b>Pagos.</b> Los montos y las fechas de pago los informa el colegio por sus canales oficiales. Este portal no recibe pagos ni emite comprobantes.</li>
+      <li><b>Confirmación por WhatsApp.</b> Al terminar el registro, el portal abre WhatsApp con un mensaje ya escrito para el chat del colegio (+51 944 795 791). El mensaje solo se envía cuando tú pulsas «Enviar» en WhatsApp.</li>
       <li><b>Datos personales.</b> Tus datos y los de los estudiantes se tratan según la <button type="button" class="link" data-open="privacy">Ley N.° 29733, Ley de Protección de Datos Personales</button>. En el formulario se te pedirá tu autorización expresa.</li>
       <li><b>Uso adecuado.</b> No ingreses datos de otras personas sin su autorización ni intentes alterar el funcionamiento del portal.</li>
       <li><b>Cambios.</b> El colegio puede actualizar estos términos. La versión vigente es siempre la publicada en este portal.</li>
@@ -107,23 +107,21 @@
   <div class="legal-text" tabindex="0">
     <p><b>Responsable.</b> Institución Educativa Privada «La Católica», Jr. Tarapacá 634, Cajamarca, Perú.</p>
     <p><b>Datos que recopilamos.</b> De los estudiantes: apellidos y nombres, DNI, nivel, grado y colegio de procedencia. De los contactos: apellidos y nombres, DNI, parentesco, celular, correo electrónico, dirección y ocupación.</p>
-    <p><b>Finalidad.</b> Gestionar la inscripción y matrícula 2027, generar la ficha familiar y comunicarnos con la familia sobre este proceso. No usamos los datos con fines publicitarios ni los vendemos.</p>
+    <p><b>Finalidad.</b> Gestionar la inscripción y matrícula 2027 y comunicarnos con la familia sobre este proceso. No usamos los datos con fines publicitarios ni los vendemos.</p>
     <p><b>Menores de edad.</b> Los datos de los estudiantes los proporciona y autoriza su madre, padre o apoderado/a.</p>
-    <p><b>Con quién se comparten.</b> Los registros se guardan en Google Sheets (Google), cuyos servidores pueden estar fuera del Perú. Para completar los nombres, el número de DNI se consulta a un proveedor de datos de identidad. La ficha llega a WhatsApp solo si tú la envías. El acceso queda restringido al personal autorizado del colegio.</p>
+    <p><b>Con quién se comparten.</b> Los registros se guardan en Google Sheets (Google), cuyos servidores pueden estar fuera del Perú. Para completar los nombres, el número de DNI se consulta a un proveedor de datos de identidad. El mensaje de confirmación llega al WhatsApp del colegio solo si tú lo envías, y su contenido queda sujeto a las condiciones de WhatsApp. El acceso a los registros queda restringido al personal autorizado del colegio.</p>
     <p><b>Conservación.</b> Los datos se conservan mientras dure el proceso y la relación educativa, y luego por los plazos que exige la ley.</p>
-    <p><b>Tus derechos.</b> Puedes solicitar acceso, rectificación, cancelación u oposición al tratamiento de tus datos (derechos ARCO), y revocar tu autorización, escribiendo al WhatsApp del colegio +51 994 384 050 o en la secretaría. Si tu solicitud no es atendida, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.</p>
+    <p><b>Tus derechos.</b> Puedes solicitar acceso, rectificación, cancelación u oposición al tratamiento de tus datos (derechos ARCO), y revocar tu autorización, escribiendo al WhatsApp del colegio +51 944 795 791 o en la secretaría. Si tu solicitud no es atendida, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.</p>
     <p><b>Autorización.</b> Al marcar la casilla del formulario autorizas este tratamiento de forma libre, previa, expresa e informada, según la Ley N.° 29733 y su Reglamento. Sin esta autorización no podemos procesar la matrícula en línea, pero puedes realizarla en la secretaría del colegio.</p>
   </div>
   <button class="continue">Entendido</button>
 </form></dialog>
 <dialog id="whatsapp" aria-labelledby="whatsapp-title" aria-describedby="whatsapp-help"><form method="dialog">
-  <button class="close" aria-label="Cerrar">×</button><div class="dialog-icon"><svg><use href="#chat"/></svg></div><p class="route">Matrícula guardada</p>
-  <h2 id="whatsapp-title">Envía la ficha por WhatsApp</h2>
-  <p id="whatsapp-help"></p>
-  <p class="whatsapp-file"><svg><use href="#sheet"/></svg><span id="whatsapp-file"></span></p>
-  <a id="whatsapp-open" class="continue whatsapp-send" target="_blank" rel="noopener">Enviar a WhatsApp <svg><use href="#arrow"/></svg></a>
-  <button id="whatsapp-share" class="continue whatsapp-send" type="button" hidden>Enviar a WhatsApp <svg><use href="#arrow"/></svg></button>
-  <p class="whatsapp-again"><a id="whatsapp-download">Descargar la ficha de nuevo</a></p>
+  <button class="close" aria-label="Cerrar">×</button><div class="dialog-icon"><svg><use href="#check"/></svg></div><p class="route">Matrícula registrada</p>
+  <h2 id="whatsapp-title">Confirma tu matrícula por WhatsApp</h2>
+  <p id="whatsapp-help">Tus datos ya están guardados. Pulsa el botón: se abrirá WhatsApp con el mensaje escrito para el colegio (+51 944 795 791). Solo falta que pulses Enviar.</p>
+  <p class="whatsapp-message"><svg><use href="#chat"/></svg><span id="whatsapp-message"></span></p>
+  <a id="whatsapp-open" class="continue whatsapp-send" target="_blank" rel="noopener">Confirmar por WhatsApp <svg><use href="#arrow"/></svg></a>
 </form></dialog>
 <template id="student-template"><fieldset class="section"><legend></legend><div class="grid">
 <label class="wide">Apellidos y nombres<input data-key="nombre" required></label><label>DNI<input data-key="dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" title="Ingresa los 8 dígitos del DNI" required></label>

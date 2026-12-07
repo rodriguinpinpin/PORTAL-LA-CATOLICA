@@ -33,9 +33,8 @@ En `https://<proyecto>.vercel.app`:
 
 - [ ] La portada carga con imágenes y tipografía.
 - [ ] Al escribir el DNI de la madre y el del padre se completan sus nombres (ApisPerú).
-- [ ] Una matrícula de prueba aparece en el Google Sheet y se entrega la ficha PDF con el escudo.
-- [ ] En computadora: se descarga la ficha, aparece el cuadro flotante y **Enviar a WhatsApp** abre el chat del colegio.
-- [ ] En celular: **Compartir** ofrece WhatsApp con el PDF adjunto.
+- [ ] Una matrícula de prueba aparece en el Google Sheet y se abre el cuadro **Confirma tu matrícula por WhatsApp**.
+- [ ] **Confirmar por WhatsApp** abre el chat del colegio (+51 944 795 791) con el mensaje ya escrito, tanto en computadora como en celular.
 - [ ] `https://<proyecto>.vercel.app/backend/server.js` y `/.env` responden **404** (solo se publica `public/`).
 
 Después de la prueba, borrar la fila de prueba del Sheet y su registro en `REGISTROS WEB`.
@@ -82,16 +81,16 @@ En WordPress basta con un botón o elemento de menú **Matrícula 2027** que apu
 |---|---|---|
 | `public/` | CDN de Vercel | Página, estilos, scripts e imágenes |
 | `api/index.js` | Vercel Function (Node.js) | Expone `createApp()` de `backend/server.js` |
-| `vercel.json` | Configuración | Envía `/api/*` a la función, le da hasta 60 s (Google puede tardar), incluye el escudo para el PDF y añade los encabezados de seguridad a las páginas estáticas |
+| `vercel.json` | Configuración | Envía `/api/*` a la función, le da hasta 60 s (Google puede tardar), añade los encabezados de seguridad a las páginas estáticas |
 | `trust proxy` | `backend/server.js` | Solo con `VERCEL` definido: la comprobación de origen y los límites por IP ven al visitante real |
 
-**WhatsApp:** la ficha se entrega desde el navegador de la familia (menú Compartir en celulares, descarga y chat en computadoras). El servidor no automatiza WhatsApp, así que funciona igual en Vercel que en local.
+**WhatsApp:** la confirmación se abre desde el navegador de la familia (enlace `wa.me` con el mensaje escrito). El servidor no automatiza WhatsApp ni genera archivos, así que funciona igual en Vercel que en local.
 
 ## Límites conocidos
 
 - **Plan Hobby (gratuito):** Vercel lo reserva para uso personal y no comercial. Para producción del colegio, confirmar si aplica o usar el plan Pro.
 - **Límite por IP:** el limitador vive en la memoria de cada instancia de la función. Frena abusos simples, pero no es un límite global exacto.
-- **Tamaño de las solicitudes:** Vercel acepta cuerpos de hasta 4.5 MB. Una ficha PDF pesa unos 40 KB, muy por debajo.
+- **Tamaño de las solicitudes:** Vercel acepta cuerpos de hasta 4.5 MB. Una matrícula en JSON pesa pocos KB, muy por debajo.
 
 ## Actualizar
 

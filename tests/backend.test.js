@@ -2,10 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createApp} from '../backend/server.js';
 import {validate} from '../backend/validation.js';
-import {createPdf,pensionFor} from '../backend/pdf.js';
 import {lookupDni,normalizePerson} from '../backend/dni.js';
-import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 
 export const sample={tipo:'nuevo',estudiantes:[{nombre:'ESTUDIANTE DE PRUEBA',dni:'00123456',grado:'1.º',nivel:'Primaria',procedencia:'Colegio de prueba'}],contactos:[{parentesco:'Madre',nombre:'MADRE DE PRUEBA',dni:'00012345',celular:'900000000'},{parentesco:'Padre',nombre:'PADRE DE PRUEBA',dni:'00054321',celular:'911111111'}],correo:'prueba@example.com',direccion:'Dirección de prueba',ocupacion:'Docente'};
 test('validación conserva ceros y rechaza grados, DNI duplicados y parentescos inválidos',()=>{
@@ -25,22 +23,10 @@ test('validación: los datos de la madre y del padre son obligatorios',()=>{
   assert.throws(()=>validate({...sample,contactos:[madre,{...padre,celular:''}]}),/celular/);
   assert.throws(()=>validate({...sample,contactos:[madre,padre,{...padre,dni:'00099999'}]}),/madre y del padre/);
 });
-test('fichas de 1, 2 y 3 hermanos: una página familiar y tarifas de las referencias',async()=>{
-  for(const total of [1,2,3,4]) {
-    const pdf=await createPdf({...sample,estudiantes:Array.from({length:total},(_,i)=>({...sample.estudiantes[0],dni:String(i).padStart(8,'0')}))});
-    assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
-    assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,Math.ceil(total/3));
-  }
-  assert.equal(pensionFor(2,0,9),'S/ 480.00');
-  assert.equal(pensionFor(2,1,9),'S/ 470.00');
-  assert.equal(pensionFor(3,0,9),'S/ 500.00');
-  assert.equal(pensionFor(3,2,9),'S/ 450.00');
-});
-test('CSS original y animaciones idénticos a FRONTED FINAL',()=>{
-  // Huella de estilos.css en FRONTED FINAL; este repositorio no conserva ese historial.
-  const baseline='b1cade2a9b9765eca1cdc8897a433284c6718dddb9160ebf3209470123e944d4';
-  const current=readFileSync(new URL('../public/css/estilos.css',import.meta.url),'utf8');
-  assert.equal(createHash('sha256').update(current.replace(/\r\n/g,'\n')).digest('hex'),baseline);
+test('ya no se genera PDF: no existe el generador ni la dependencia',()=>{
+  assert.equal(existsSync(new URL('../backend/pdf.js',import.meta.url)),false);
+  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+  assert.equal(Object.hasOwn(pkg.dependencies,'pdfkit'),false);
 });
 test('consulta DNI: nombres, dirección ausente, fallos y token solo en Authorization',async()=>{
   const result=normalizePerson({dni:'00012345',nombres:'NOMBRE PRUEBA',apellidoPaterno:'APELLIDO',apellidoMaterno:'SEGUNDO'},'00012345');
@@ -69,19 +55,19 @@ test('API: registro confirmado, error real de Google, validación y rutas privad
   assert.equal((await (await post('/api/dni',{dni:'00012345'})).json()).nombre,'CONTACTO PRUEBA');
   assert.equal((await fetch(base+'/.env')).status,404);
   assert.equal((await fetch(base+'/google-apps-script/Code.gs')).status,404);
-  const pdf=await post('/api/pdf',sample);
-  assert.match(pdf.headers.get('content-type'),/application\/pdf/);
-  assert.equal((await pdf.arrayBuffer()).byteLength>1000,true);
-  const savedPdf = await post('/api/matriculas', sample, {Accept: 'application/pdf'});
-  assert.equal(savedPdf.status, 200);
-  assert.match(savedPdf.headers.get('content-type'), /application\/pdf/);
-  const savedBytes = Buffer.from(await savedPdf.arrayBuffer());
-  assert.equal(savedBytes.subarray(0, 5).toString(), '%PDF-');
-  // El adjunto automático por WhatsApp Web ya no existe: la entrega ocurre en el navegador.
-  assert.equal((await fetch(base+'/api/whatsapp/adjuntar',{method:'POST',headers:{'Content-Type':'application/pdf',Origin:base},body:savedBytes})).status,404);
-  const failedPdf = await post('/api/matriculas', {...sample, correo: 'error@example.com'}, {Accept: 'application/pdf'});
-  assert.equal(failedPdf.status, 502);
-  assert.match(failedPdf.headers.get('content-type'), /application\/json/);
+  // Sin PDF: guardar responde JSON aunque el navegador pida un PDF, y la ruta /api/pdf ya no existe.
+  const saved=await post('/api/matriculas',sample,{Accept:'application/pdf'});
+  assert.equal(saved.status,200);
+  assert.match(saved.headers.get('content-type'),/application\/json/);
+  const body=await saved.json();
+  assert.equal(body.ok,true);assert.equal(body.alumnos,1);
+  assert.equal((await post('/api/pdf',sample)).status,404);
+  assert.equal((await fetch(base+'/api/whatsapp/adjuntar',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:'{}'})).status,404);
+  // Sin clave de idempotencia no se guarda.
+  assert.equal((await post('/api/matriculas',sample,{'Idempotency-Key':'x'})).status,400);
+  const failed=await post('/api/matriculas',{...sample,correo:'error@example.com'});
+  assert.equal(failed.status,502);
+  assert.match(failed.headers.get('content-type'),/application\/json/);
 });
 test('Vercel: api/index.js publica la app y acepta el origen HTTPS detrás del proxy',async t=>{
   // Vercel termina HTTPS en su proxy y la función recibe HTTP con X-Forwarded-Proto: https.

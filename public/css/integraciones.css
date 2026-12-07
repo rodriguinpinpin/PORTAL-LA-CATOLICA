@@ -1,30 +1,27 @@
-/* estilos.css debe quedar idéntico al commit 54241f4 y su fondo apunta a "assets/patio.webp"
-   relativo a su carpeta original. Aquí se repite la regla con la ruta de la nueva estructura. */
-body::before{background:linear-gradient(180deg,#05254955,transparent 45%,#052f61aa),url("../assets/img/patio.webp") center/cover no-repeat}
-#delivery{margin-top:18px;padding:16px;border-radius:10px;background:#edf5ff;font-size:14px}
-#delivery a{color:#0754b0;font-weight:650}
+/* Formulario de matrícula: tarjetas, campos, animaciones, textos legales y confirmación por WhatsApp.
+   Los colores vienen de las variables de estilos.css (--brand granate, --gold dorado, --navy azul marino). */
+#delivery{margin-top:18px;padding:16px;border-radius:10px;background:var(--brand-soft);color:var(--ink);font-size:14px;font-weight:600}
+#delivery a{color:var(--brand);font-weight:700}
 #enrollment .actions button{width:100%;justify-content:center}
-.contact{margin:0 0 20px;padding:20px 20px 22px;border:1px solid #dbe5ee;border-left:4px solid #006b4a;border-radius:14px;background:#fbfdff;min-inline-size:0}
-.contact legend{float:left;width:100%;margin:0 0 14px;padding:0;font-size:18px;font-weight:730;color:#006b4a;letter-spacing:-.02em}
+.contact{margin:0 0 20px;padding:20px 20px 22px;border:1px solid var(--line);border-radius:12px;background:#fbfbfd;min-inline-size:0}
+.contact legend{float:left;width:100%;margin:0 0 14px;padding:0;font-size:18px;font-weight:730;color:var(--brand);letter-spacing:-.02em}
 .contact .grid{clear:both}
 .lookup-status{grid-column:1/-1;margin:0!important;font-size:14px}
 .manual-contact{grid-column:1/-1}
-.manual-contact summary{cursor:pointer;color:#0754b0;font-size:14px;margin-bottom:12px}
-.lookup-name{grid-column:1/-1;padding:10px 12px;border-radius:8px;background:#edf5ff;font-size:15px}
-
-/* ---- Mejoras visuales (los estilos originales siguen en estilos.css) ---- */
+.manual-contact summary{cursor:pointer;color:var(--brand);font-weight:650;font-size:14px;margin-bottom:12px}
+.lookup-name{grid-column:1/-1;padding:10px 12px;border-radius:8px;background:var(--surface);color:var(--ink);font-size:15px}
 
 /* 1. Campos del formulario */
-#enrollment input:not([type=checkbox]),#enrollment select{min-height:48px;background:#f7faff;border-color:#b3c3d2;transition:border-color 160ms ease,box-shadow 160ms ease,background-color 160ms ease}
-@media(hover:hover) and (pointer:fine){#enrollment input:not([type=checkbox]):not(:disabled):hover,#enrollment select:not(:disabled):hover{border-color:var(--blue)}}
-#enrollment input:not([type=checkbox]):focus,#enrollment select:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px #0754b02e}
-#enrollment select:disabled{background:#f1f4f6;cursor:not-allowed;opacity:.75}
+#enrollment input:not([type=checkbox]),#enrollment select{min-height:48px;background:#f8f9fc;border-color:#aab1c6;transition:border-color 160ms ease,box-shadow 160ms ease,background-color 160ms ease}
+@media(hover:hover) and (pointer:fine){#enrollment input:not([type=checkbox]):not(:disabled):hover,#enrollment select:not(:disabled):hover{border-color:var(--brand)}}
+#enrollment input:not([type=checkbox]):focus,#enrollment select:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgb(111 17 13 / .18)}
+#enrollment select:disabled{background:#f1f2f6;cursor:not-allowed;opacity:.75}
 
 /* 2. Bloque numerado por estudiante */
 #students{counter-reset:alumno}
-#students .section{counter-increment:alumno;padding:20px 20px 22px;margin-bottom:20px;border:1px solid #dbe5ee;border-left:4px solid var(--blue);border-radius:14px;background:linear-gradient(180deg,#f3f8ff,#fff 65%)}
+#students .section{counter-increment:alumno;padding:20px 20px 22px;margin-bottom:20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--surface),#fff 65%)}
 #students .section legend{float:left;width:100%;display:flex;align-items:center;gap:10px}
-#students .section legend::before{content:counter(alumno);display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;font-weight:750}
+#students .section legend::before{content:counter(alumno);display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;font-weight:750}
 #students .section .grid{clear:both}
 #students input:not(:focus),#students select:not(:disabled):not(:focus){background:#fff}
 
@@ -32,39 +29,25 @@ body::before{background:linear-gradient(180deg,#05254955,transparent 45%,#052f61
 .contact input:not(:focus){background:#fff}
 
 /* 4. Línea dorada bajo el título y botón de envío */
-.intro h1::after{content:"";display:block;width:56px;height:4px;margin-top:14px;border-radius:2px;background:#f7ba22}
-#enrollment .sheets{min-height:54px;font-size:17px;background:linear-gradient(135deg,#0a63c9,var(--blue) 55%,#07396e)}
-#enrollment .sheets:disabled{opacity:.65;cursor:progress}
-
-/* 5. Tarjetas del inicio */
-.choices button{box-shadow:0 4px 0 #042f6580,0 14px 30px -12px #001a4280;transition:transform 160ms var(--ease),background-color 160ms ease,box-shadow 200ms ease}
-.choices .arrow{transition:transform 200ms var(--ease)}
-@media(hover:hover) and (pointer:fine){.choices button:hover{box-shadow:0 6px 0 #042f6580,0 20px 36px -12px #001a4299}.choices button:hover .arrow{transform:translateX(4px)}}
+.intro h1::after{content:"";display:block;width:56px;height:4px;margin-top:14px;border-radius:2px;background:var(--gold)}
+#enrollment .submit{min-height:54px;font-size:17px}
+#enrollment .submit:disabled{opacity:.65;cursor:progress}
+@media(hover:hover) and (pointer:fine){#enrollment .submit:not(:disabled):hover{background:#85160f}}
 
 /* ---- Animaciones de entrada y de selección ----
-   Reutilizan la curva --ease y la animación "enter" de estilos.css.
-   La regla prefers-reduced-motion de estilos.css las desactiva todas. */
+   Usan la curva --ease; la regla prefers-reduced-motion de estilos.css las desactiva todas. */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 @keyframes reveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes sheen{from{background-position:-160% 0}to{background-position:260% 0}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-/* Inicio: encabezado, pregunta y tarjetas aparecen escalonados */
 header,footer{animation:fade 600ms ease backwards}
-#home h2{animation:rise 520ms 220ms var(--ease) backwards}
-.choices button{animation:rise 560ms var(--ease) backwards}
-.choices button:nth-child(1){animation-delay:300ms}
-.choices button:nth-child(2){animation-delay:380ms}
-.choices button>svg:first-child{transition:transform 260ms var(--ease)}
-@media(hover:hover) and (pointer:fine){.choices button:hover>svg:first-child{transform:scale(1.12) rotate(-6deg)}}
-
-/* Formulario: la tarjeta sube y los bloques entran uno tras otro */
 .form-top{animation:fade 420ms ease backwards}
 #enrollment{animation:rise 560ms 60ms var(--ease) backwards}
 #enrollment .intro{animation:rise 520ms 160ms var(--ease) backwards}
 .intro h1::after{transform-origin:left;animation:grow 700ms 380ms var(--ease) backwards}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #students .section{animation:rise 520ms var(--ease) backwards}
 #students .section:nth-child(1){animation-delay:240ms}
 #students .section:nth-child(2){animation-delay:310ms}
@@ -73,10 +56,9 @@ header,footer{animation:fade 600ms ease backwards}
 #enrollment>.section,#enrollment .action-area{animation:rise 520ms 420ms var(--ease) backwards}
 #students .section legend::before{animation:pop 480ms 520ms var(--ease) backwards}
 
-/* Etiqueta del campo activo se tiñe de azul */
+/* La etiqueta del campo activo se tiñe de granate */
 #enrollment label{transition:color 180ms ease}
-#enrollment label:focus-within{color:var(--blue)}
-
+#enrollment label:focus-within{color:var(--brand)}
 
 /* Contenidos que aparecen al responder */
 #secondary:not([hidden]),#address-field:not([hidden]),.lookup-name:not([hidden]),.manual-contact:not([hidden]),#delivery:not([hidden]){animation:reveal 360ms var(--ease) backwards}
@@ -85,24 +67,24 @@ header,footer{animation:fade 600ms ease backwards}
 .check input:checked{animation:pop 300ms var(--ease)}
 
 /* Botón de envío: brillo mientras guarda */
-#enrollment[aria-busy=true] .sheets{background-image:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%),linear-gradient(135deg,#0a63c9,var(--blue) 55%,#07396e);background-size:60% 100%,100% 100%;background-repeat:no-repeat;animation:sheen 1.2s linear infinite}
+#enrollment[aria-busy=true] .submit{background-image:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%);background-size:60% 100%;background-repeat:no-repeat;animation:sheen 1.2s linear infinite}
 
-/* Diálogo de cantidad: contenido escalonado */
+/* Diálogos: contenido escalonado */
 dialog[open] .dialog-icon{animation:pop 420ms 80ms var(--ease) backwards}
 dialog[open] h2,dialog[open] .route{animation:rise 420ms 120ms var(--ease) backwards}
 dialog[open] .stepper,dialog[open] .continue{animation:rise 420ms 190ms var(--ease) backwards}
 
 /* ---- Términos y condiciones / Ley N.° 29733 ---- */
 dialog.legal{max-width:min(600px,calc(100% - 32px))}
-.legal-text{max-height:min(46vh,420px);overflow:auto;margin:12px 0 6px;padding:4px 14px 4px 2px;font-size:14.5px;line-height:1.55;color:#425873;overscroll-behavior:contain}
+.legal-text{max-height:min(46vh,420px);overflow:auto;margin:12px 0 6px;padding:4px 14px 4px 2px;font-size:14.5px;line-height:1.55;color:var(--muted);overscroll-behavior:contain}
 .legal-text p{margin:0 0 10px}.legal-text ol{margin:0;padding-left:20px}.legal-text li{margin-bottom:9px}
 .legal-text b{color:var(--ink)}
-.legal-text:focus-visible{outline:3px solid #f7ba22;outline-offset:2px;border-radius:6px}
+.legal-text:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 dialog.legal .check{font-size:15px}
 .continue:disabled{opacity:.45;cursor:not-allowed}
-.link{background:none;padding:0;font:inherit;font-weight:650;color:var(--blue);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-@media(hover:hover) and (pointer:fine){.link:not(:disabled):hover{transform:none;color:#07396e}}
-.consent{margin:0 0 18px;padding:14px 16px;border-radius:12px;background:#f3f8ff;border:1px solid #dbe5ee}
+.link{background:none;padding:0;font:inherit;font-weight:650;color:var(--brand);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+@media(hover:hover) and (pointer:fine){.link:not(:disabled):hover{transform:none;color:var(--brand-dark)}}
+.consent{margin:0 0 18px;padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
 .consent .check{align-items:flex-start;margin:0;font-weight:500;font-size:14.5px;line-height:1.5}
 .consent .check input{margin-top:2px;flex:none}
 footer .legal-links{gap:16px}
@@ -110,17 +92,13 @@ footer .link{color:#fff;font-weight:500;font-size:inherit;opacity:.85}
 @media(hover:hover) and (pointer:fine){footer .link:hover{opacity:1;color:#fff}}
 @media(max-width:620px){footer{flex-wrap:wrap;justify-content:center;padding:10px 0;text-align:center}}
 
-/* ---- Cuadro flotante: envío de la ficha por WhatsApp ---- */
+/* ---- Cuadro de confirmación por WhatsApp ---- */
 #whatsapp .dialog-icon{background:#e3f6ea;color:#0b6b35}
 #whatsapp .route{color:#0b6b35}
+#whatsapp h2{font-size:clamp(24px,3vw,30px)}
 #whatsapp-help{margin:10px 0 0;font-size:16px}
-#whatsapp-help b{color:var(--ink)}
-.whatsapp-file{display:flex;align-items:center;gap:10px;margin:16px 0 20px;padding:12px 14px;border-radius:12px;background:#f3f8ff;border:1px solid #dbe5ee;color:var(--ink)!important;font-size:14px;font-weight:600;overflow-wrap:anywhere}
-.whatsapp-file svg{flex:none;width:20px;height:20px;color:var(--blue)}
+.whatsapp-message{display:flex;align-items:flex-start;gap:10px;margin:16px 0 20px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink)!important;font-size:13.5px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;max-height:min(26vh,200px);overflow:auto}
+.whatsapp-message svg{flex:none;width:20px;height:20px;color:#0b6b35;margin-top:1px}
 .whatsapp-send{background:#0b6b35;text-decoration:none}
-.whatsapp-send[hidden]{display:none}
 @media(hover:hover) and (pointer:fine){.whatsapp-send:hover{background:#085a2c}}
-.whatsapp-send:focus-visible{outline:3px solid #f7ba22;outline-offset:3px}
-.whatsapp-again{margin:14px 0 0;text-align:center;font-size:14px}
-.whatsapp-again a{color:#0754b0;font-weight:650}
-dialog[open] .whatsapp-file{animation:rise 420ms 160ms var(--ease) backwards}
+dialog[open] .whatsapp-message{animation:rise 420ms 160ms var(--ease) backwards}

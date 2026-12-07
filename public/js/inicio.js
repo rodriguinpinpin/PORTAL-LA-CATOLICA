@@ -25,9 +25,9 @@
 
   const decode = img => (img.decode ? img.decode() : new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; })).catch(() => {});
   const background = new Image();
-  background.src = new URL('../assets/img/inicio/fondo-patio.webp', assetBase).href;
+  background.src = new URL('../assets/img/fondo.webp', assetBase).href;
   const fonts = document.fonts
-    ? Promise.all([document.fonts.load('700 92px Poppins'), document.fonts.load('600 84px Poppins')]).then(() => document.fonts.ready)
+    ? Promise.all([document.fonts.load('700 16px Poppins'), document.fonts.load('600 16px Poppins')]).then(() => document.fonts.ready)
     : Promise.resolve();
   const tasks = [...(home ? home.querySelectorAll('img') : []), background].map(decode).concat(fonts.catch(() => {}));
 
@@ -73,8 +73,7 @@
     {
       el: home.querySelector('[data-tilt="title"]'), maxX: 6, maxY: 8,
       layers: [
-        ...[...home.querySelectorAll('[data-layer="text"]')].map(el => ({ el, dx: 9, dy: 5 })),
-        { el: home.querySelector('[data-layer="year"]'), dx: 15, dy: 9 },
+        { el: home.querySelector('[data-layer="text"]'), dx: 9, dy: 5 },
       ],
     },
   ].filter(group => group.el);

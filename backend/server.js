@@ -4,7 +4,6 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import {fileURLToPath} from 'node:url';
 import {validate} from './validation.js';
-import {createPdf} from './pdf.js';
 import {lookupDni} from './dni.js';
 
 export function createApp({save=saveToSheets,lookup=lookupDni}={}) {
@@ -24,18 +23,12 @@ export function createApp({save=saveToSheets,lookup=lookupDni}={}) {
   app.post('/api/dni',rateLimit({windowMs:60000,limit:10,standardHeaders:'draft-8',legacyHeaders:false}),async(req,res,next)=>{
     try{if(!/^\d{8}$/.test(req.body?.dni||''))return res.status(400).json({error:'El DNI debe tener 8 dígitos.'});res.json(await lookup(req.body.dni));}catch(error){next(error);}
   });
-  app.post('/api/pdf',async(req,res,next)=>{
-    try {const data=validate(req.body); const pdf=await createPdf(data); res.type('pdf').attachment('matricula-2027.pdf').send(pdf);} catch(e){next(e);}
-  });
   app.post('/api/matriculas',async(req,res,next)=>{
     try {
       const data=validate(req.body);
       const id=req.get('Idempotency-Key');
       if(!/^[0-9a-f-]{36}$/i.test(id||'')) return res.status(400).json({error:'Falta el identificador de envío.'});
-      // Preparar el archivo antes de guardar evita un registro incompleto si falla el PDF.
-      const pdf = req.get('Accept') === 'application/pdf' ? await createPdf(data) : null;
       await save(data,id);
-      if (pdf) return res.type('pdf').attachment('matricula-2027.pdf').send(pdf);
       res.json({ok:true,id,alumnos:data.estudiantes.length});
     }catch(e){next(e);}
   });

@@ -27,7 +27,7 @@ Luego `npm start` y abrir http://localhost:3000. El script de Google ya está pu
 
 Colocar sus archivos en `public/` (reemplaza al actual). El servidor rechaza peticiones desde otro origen, así que si se abre con Live Server o el servidor de desarrollo de otro puerto, responderá `403`. En desarrollo con Vite u otro, usar un proxy de `/api` que quite la cabecera `Origin`.
 
-Las pruebas de `tests/frontend.test.js` y la del CSS son del frontend actual; al reemplazarlo habrá que adaptarlas.
+Las pruebas de `tests/frontend.test.js` son del frontend actual; al reemplazarlo habrá que adaptarlas.
 
 ## 3. Enviar una matrícula
 
@@ -57,7 +57,7 @@ await fetch('/api/matriculas', {
 });
 ```
 
-- Respuesta: `{ok: true, id, alumnos}`. Con la cabecera `Accept: application/pdf` devuelve la ficha PDF.
+- Respuesta: `{ok: true, id, alumnos}`. El servidor ya no genera PDF: tras recibir `ok: true`, el frontend actual abre WhatsApp (`https://wa.me/51944795791?text=…`) con el mensaje de confirmación escrito.
 - Error: `{error: 'mensaje'}` con estado 400 (datos), 409 (DNI ya registrado), 502 o 503 (Google).
 - DNI: `POST /api/dni` con `{dni}`.
 
